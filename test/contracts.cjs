@@ -120,6 +120,28 @@ assert.equal((customMatrix.match(/ × /g) || []).length, 6)
 assert.match(t.buildTargetPrompt({ customVersions: ['1.19.2'], loaders: ['fabric'] }), /1\.19\.2 × Fabric/)
 assert.throws(() => t.buildTargetPrompt({ customVersions: ['bad!'], versions: [], loaders: ['fabric'] }))
 
+// --- every edit is persisted immediately; a cleared choice is a choice ------
+const savedValues = new Map()
+sandbox.window.localStorage = {
+  getItem(key) { return savedValues.has(key) ? savedValues.get(key) : null },
+  setItem(key, value) { savedValues.set(key, String(value)) },
+}
+assert.equal(t.savedSelection(), null, 'no stored preference falls back to defaults')
+const remembered = t.persistSelection({
+  versions: ['1.21.1'],
+  customVersions: ['1.19.2'],
+  loaders: ['fabric', 'forge'],
+})
+assert.deepEqual(plain(remembered), { versions: ['1.21.1'], customVersions: ['1.19.2'], loaders: ['fabric', 'forge'] })
+assert.deepEqual(plain(t.savedSelection()), plain(remembered), 'custom versions round-trip through storage')
+assert.equal(savedValues.size, 1)
+const cleared = t.persistSelection({ versions: [], customVersions: [], loaders: [] })
+assert.deepEqual(plain(cleared), { versions: [], customVersions: [], loaders: [] })
+assert.deepEqual(plain(t.savedSelection()), plain(cleared), 'cleared selection must not collapse to the defaults')
+const storageKey = [...savedValues.keys()][0]
+savedValues.set(storageKey, '{corrupt')
+assert.equal(t.savedSelection(), null, 'corrupt storage falls back to defaults')
+
 // Merge replaces only the generated block and never duplicates it.
 const idea = '做一个能存放物品的旅行背包。'
 const merged = t.mergeTargetBlock(idea, matrix)

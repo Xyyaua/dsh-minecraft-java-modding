@@ -40,7 +40,7 @@ window.__ModuleLoader__.load({
       'triggerAria': 'MC 目标：打开 Minecraft 版本与模组加载器多选器',
       'title': 'Minecraft 模组制作',
       'subtitle': '选择要支持的游戏版本与模组加载器。两组都能多选，Agent 会按你选出的全部组合工作。',
-      'close': '关闭',
+      'close': '关闭选择器',
       'versions.title': '游戏版本',
       'versions.hint': '可多选；每个版本都会与每个已选加载器组合。',
       'versions.selected': '已选 {count} 个',
@@ -76,7 +76,7 @@ window.__ModuleLoader__.load({
       'summary.selected': '版本：{versions}　·　加载器：{loaders}',
       'summary.note': '进入新会话后，Agent 会先核对每个组合的官方工具链，再规划共享核心与适配层。',
       'footer.applyHint': '会进入「Minecraft 模组制作」会话，把目标矩阵写入输入框；你还可以补充模组想法再发送。',
-      'footer.cancel': '取消',
+      'footer.close': '关闭',
       'footer.apply': '填入新会话',
     }
 
@@ -86,7 +86,7 @@ window.__ModuleLoader__.load({
       'triggerAria': 'MC targets: open the Minecraft version and mod loader multi-select',
       'title': 'Minecraft modding',
       'subtitle': 'Choose the game versions and mod loaders to support. Both groups allow multiple choices; the Agent works from every combination you select.',
-      'close': 'Close',
+      'close': 'Close picker',
       'versions.title': 'Game versions',
       'versions.hint': 'Multi-select. Every chosen version is paired with every chosen loader.',
       'versions.selected': '{count} selected',
@@ -122,7 +122,7 @@ window.__ModuleLoader__.load({
       'summary.selected': 'Versions: {versions} · Loaders: {loaders}',
       'summary.note': 'In the new session, the Agent verifies each combination’s official toolchain before planning the shared core and adapter layers.',
       'footer.applyHint': 'Opens a Minecraft modding session and puts the target matrix in the composer. You can add your mod idea before sending.',
-      'footer.cancel': 'Cancel',
+      'footer.close': 'Close',
       'footer.apply': 'Fill new session',
     }
 
@@ -162,10 +162,11 @@ window.__ModuleLoader__.load({
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY)
         if (raw === null) return null
-        const normalized = normalizeSelection(JSON.parse(raw))
-        return normalized.versions.length > 0 || normalized.customVersions.length > 0 || normalized.loaders.length > 0
-          ? normalized
-          : null
+        const parsed = JSON.parse(raw)
+        if (parsed === null) return null
+        // An explicitly cleared selection is a real preference too; only an
+        // absent or unreadable record falls back to DEFAULT_SELECTION.
+        return normalizeSelection(parsed)
       } catch {
         return null
       }
@@ -184,6 +185,7 @@ window.__ModuleLoader__.load({
     function persistSelection(selection) {
       lastSelection = normalizeSelection(selection)
       try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lastSelection)) } catch { /* storage is optional */ }
+      return lastSelection
     }
 
     function toggleIn(order, selected, id) {
@@ -271,7 +273,7 @@ window.__ModuleLoader__.load({
         h('svg', { viewBox: '0 0 24 24', width: 23, height: 23, focusable: 'false' }, art))
     }
 
-    function PickerDialog({ Portal, t, initialSelection, onClose, onApply, returnFocusRef }) {
+    function PickerDialog({ Portal, t, initialSelection, onChange, onClose, onApply, returnFocusRef }) {
       const dialogRef = useRef(null)
       const confirmedRef = useRef(false)
       const firstVersionRef = useRef(null)
@@ -343,22 +345,35 @@ window.__ModuleLoader__.load({
         return () => document.removeEventListener('keydown', handleKeyDown, true)
       }, [onClose])
 
+      // Every edit is the new remembered preference: there is no separate
+      // Apply-to-save step. The parent writes it to localStorage immediately.
+      function setDraft(next) {
+        setDraftSelection(next)
+        onChange(next)
+      }
+
       function toggleVersion(version) {
-        setDraftSelection(current => ({ ...current, versions: toggleIn(VERSION_IDS, current.versions, version) }))
+        setDraft({
+          ...draftSelection,
+          versions: toggleIn(VERSION_IDS, draftSelection.versions, version),
+        })
       }
 
       function toggleLoader(loaderId) {
-        setDraftSelection(current => ({ ...current, loaders: toggleIn(LOADER_IDS, current.loaders, loaderId) }))
+        setDraft({
+          ...draftSelection,
+          loaders: toggleIn(LOADER_IDS, draftSelection.loaders, loaderId),
+        })
       }
 
       function clearVersions() {
-        setDraftSelection(current => ({ ...current, versions: [], customVersions: [] }))
+        setDraft({ ...draftSelection, versions: [], customVersions: [] })
         setCustomFeedback(null)
         requestAnimationFrame(() => firstVersionRef.current?.focus())
       }
 
       function clearLoaders() {
-        setDraftSelection(current => ({ ...current, loaders: [] }))
+        setDraft({ ...draftSelection, loaders: [] })
         requestAnimationFrame(() => firstLoaderRef.current?.focus())
       }
 
@@ -375,9 +390,12 @@ window.__ModuleLoader__.load({
         const builtin = VERSION_IDS.find(id => id.toLowerCase() === candidate.toLowerCase())
         if (builtin) {
           const alreadySelected = draftSelection.versions.includes(builtin)
-          setDraftSelection(current => current.versions.includes(builtin)
-            ? current
-            : { ...current, versions: VERSION_IDS.filter(id => id === builtin || current.versions.includes(id)) })
+          if (!alreadySelected) {
+            setDraft({
+              ...draftSelection,
+              versions: VERSION_IDS.filter(id => id === builtin || draftSelection.versions.includes(id)),
+            })
+          }
           setCustomInput('')
           setCustomFeedback({
             tone: 'info',
@@ -399,17 +417,17 @@ window.__ModuleLoader__.load({
           setCustomFeedback({ tone: 'error', text: t('versions.custom.limit', { limit: MAX_CUSTOM_VERSIONS }) })
           return
         }
-        setDraftSelection(current => ({ ...current, customVersions: [...current.customVersions, candidate] }))
+        setDraft({ ...draftSelection, customVersions: [...draftSelection.customVersions, candidate] })
         setCustomInput('')
         setCustomFeedback({ tone: 'info', text: t('versions.custom.added', { version: candidate }) })
         requestAnimationFrame(() => customInputRef.current?.focus())
       }
 
       function removeCustomVersion(version) {
-        setDraftSelection(current => ({
-          ...current,
-          customVersions: current.customVersions.filter(id => id !== version),
-        }))
+        setDraft({
+          ...draftSelection,
+          customVersions: draftSelection.customVersions.filter(id => id !== version),
+        })
         setCustomFeedback({ tone: 'info', text: t('versions.custom.removed', { version }) })
         requestAnimationFrame(() => customInputRef.current?.focus())
       }
@@ -605,7 +623,7 @@ window.__ModuleLoader__.load({
             h('footer', { className: 'mcmd-footer' },
               h('p', { className: 'mcmd-footnote' }, t('footer.applyHint')),
               h('div', { className: 'mcmd-actions' },
-                h('button', { type: 'button', className: 'mcmd-btn', onClick: onClose }, t('footer.cancel')),
+                h('button', { type: 'button', className: 'mcmd-btn', onClick: onClose }, t('footer.close')),
                 h('button', {
                   type: 'button',
                   className: 'mcmd-btn mcmd-btnPrimary',
@@ -630,6 +648,10 @@ window.__ModuleLoader__.load({
 
       function closeDialog() {
         setOpen(false)
+      }
+
+      function changeSelection(next) {
+        setSelection(persistSelection(next))
       }
 
       function applySelection(next) {
@@ -661,6 +683,7 @@ window.__ModuleLoader__.load({
             Portal,
             t,
             initialSelection: selection,
+            onChange: changeSelection,
             onClose: closeDialog,
             onApply: applySelection,
             returnFocusRef: triggerRef,
@@ -917,6 +940,8 @@ window.__ModuleLoader__.load({
         cleanCustomVersion,
         isValidCustomVersion,
         normalizeSelection,
+        savedSelection,
+        persistSelection,
         buildTargetPrompt,
         mergeTargetBlock,
         toggleIn,
