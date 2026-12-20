@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <!-- An original isometric grass-block glyph with a small modding spark; no official Minecraft artwork is used. -->
+  <path d="M18 5.4 29.2 11.5 18 17.7 6.8 11.5Z" fill="#89bd82"/>
+  <path d="M18 8.2 24.3 11.6 18 15.1 11.7 11.6Z" fill="#acd9a1"/>
+  <path d="M6.8 11.5 18 17.7v13L6.8 24.5Z" fill="#8a6948"/>
+  <path d="M29.2 11.5 18 17.7v13l11.2-6.2Z" fill="#644c36"/>
+  <path d="M6.8 11.5 18 17.7v3.1L6.8 14.6Z" fill="#608759"/>
+  <path d="M29.2 11.5 18 17.7v3.1l11.2-6.2Z" fill="#4e7450"/>
+  <path d="m11.3 20.2 2.8 1.5v2.7l-2.8-1.5Zm4.6 2.4 2.1 1.1v2.6l-2.1-1.1Zm8.7-2.1 2.3-1.3v2.7l-2.3 1.3Z" fill="#a27d57" opacity=".85"/>
+  <path d="m28.6 4.5.95 2.4 2.4.95-2.4.95-.95 2.4-.95-2.4-2.4-.95 2.4-.95Z" fill="#e0a354"/>
+  <path d="M18 5.4 29.2 11.5 18 17.7 6.8 11.5Zm0 12.3v13" fill="none" stroke="#f6f0e5" stroke-opacity=".2" stroke-width=".65" stroke-linejoin="round"/>
+</svg>

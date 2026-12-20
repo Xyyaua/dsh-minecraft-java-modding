@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Minecraft modding",
+    "description": "A Minecraft Java Edition modding Agent preset. Use MC targets in the composer tool row to multi-select built-in or custom versions and mod loaders, put the target matrix in the composer, and enter the Minecraft modding preset. You can also pick the preset directly and let the Agent ask for targets with multi-select questions."
+  }
+}

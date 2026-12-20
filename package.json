@@ -1,0 +1,46 @@
+{
+  "name": "@local/dsh-minecraft-modding",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minecraft Java Edition modding Agent preset with multi-select versions and mod loaders.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "prompt.md",
+    "README.md",
+    "icon.svg",
+    "locale/*.json",
+    "scripts",
+    "test",
+    "preview"
+  ],
+  "scripts": {
+    "build:patch": "node scripts/build-patch.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}
