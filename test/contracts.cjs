@@ -1,5 +1,5 @@
 /*
- * Dependency-free contract tests for the Minecraft modding bundle.
+ * Dependency-free contract tests for the Minecraft Java modding bundle.
  * Run from the bundle directory: node test/contracts.cjs
  */
 const assert = require('node:assert/strict')
@@ -15,7 +15,7 @@ const prompt = read('prompt.md').trim()
 const patch = read('cordis.patch.yml')
 
 // --- bundle shape -----------------------------------------------------------
-assert.equal(pkg.name, '@local/dsh-minecraft-modding')
+assert.equal(pkg.name, '@local/dsh-minecraft-java-modding')
 assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
 assert.equal(pkg.exports['./client'], './client.js')
 assert.equal(pkg.engines.dsh, '^0.3.0-rc.4')
@@ -36,7 +36,7 @@ assert.equal((prompt.match(/\{\{/g) || []).length, 1, 'only {{model}} is a promp
 assert.ok(prompt.includes('{{model}}'))
 assert.ok(patch.includes('id: preset-minecraft-modding'))
 assert.ok(patch.includes('id: minecraft-modding'))
-assert.ok(patch.includes('name: Minecraft 模组制作'))
+assert.ok(patch.includes('name: Minecraft Java 版模组制作'))
 assert.ok(patch.includes('id: tool-pwsh'))
 assert.ok(patch.includes('id: tool-ask-user'))
 
@@ -101,7 +101,7 @@ const matrix = t.buildTargetPrompt({
   versions: ['1.21.8', '1.21.1'],
   loaders: ['neoforge', 'fabric'],
 })
-assert.ok(matrix.startsWith('【Minecraft 模组制作 · 目标矩阵】'))
+assert.ok(matrix.startsWith('【Minecraft Java 版模组制作 · 目标矩阵】'))
 assert.ok(matrix.endsWith('【目标矩阵结束】'))
 assert.match(matrix, /Minecraft Java 版版本（多选）：1\.21\.8、1\.21\.1/)
 assert.match(matrix, /模组加载器（多选）：Fabric、NeoForge/)
@@ -148,7 +148,7 @@ const merged = t.mergeTargetBlock(idea, matrix)
 assert.equal(merged, idea + '\n\n' + matrix)
 assert.equal(t.mergeTargetBlock(idea + '\n\n' + matrix, t.buildTargetPrompt({ versions: ['1.20.1'], loaders: ['forge'] })),
   idea + '\n\n' + t.buildTargetPrompt({ versions: ['1.20.1'], loaders: ['forge'] }))
-assert.equal(merged.match(/【Minecraft 模组制作 · 目标矩阵】/g).length, 1)
+assert.equal(merged.match(/【Minecraft Java 版模组制作 · 目标矩阵】/g).length, 1)
 assert.equal(t.mergeTargetBlock('  \n ', matrix), matrix)
 assert.equal(t.mergeTargetBlock(idea + '\n\n' + matrix + '\n\n请顺便写 README。', matrix).endsWith('请顺便写 README。'), true)
 

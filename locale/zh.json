@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Minecraft 模组制作",
-    "description": "Minecraft Java 版模组制作 Agent 预设。在输入框工具行点「MC 目标」，多选内置或自定义版本与模组加载器，把目标矩阵写入输入框并进入「Minecraft 模组制作」预设；也可以直接选择该预设，由 Agent 用多选问题确认目标。"
+    "title": "Minecraft Java 版模组制作",
+    "description": "Minecraft Java 版模组制作 Agent 预设。在输入框工具行点「MC 目标」，多选内置或自定义版本与模组加载器，把目标矩阵写入输入框并进入「Minecraft Java 版模组制作」预设；也可以直接选择该预设，由 Agent 用多选问题确认目标。"
   }
 }

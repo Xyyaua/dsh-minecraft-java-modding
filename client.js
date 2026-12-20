@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-minecraft-modding',
+  id: '@local/dsh-minecraft-java-modding',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -8,9 +8,9 @@ window.__ModuleLoader__.load({
     const NS = 'minecraftModding'
     const PRESET_ID = 'minecraft-modding'
     const STORAGE_KEY = 'dsh.minecraft-modding.selection.v1'
-    const TARGET_START = '【Minecraft 模组制作 · 目标矩阵】'
+    const TARGET_START = '【Minecraft Java 版模组制作 · 目标矩阵】'
     const TARGET_END = '【目标矩阵结束】'
-    const TARGET_BLOCK = /【Minecraft 模组制作 · 目标矩阵】[\s\S]*?【目标矩阵结束】/
+    const TARGET_BLOCK = /【Minecraft Java 版模组制作 · 目标矩阵】[\s\S]*?【目标矩阵结束】/
 
     // Curated for the picker, newest first. The Agent still verifies the real
     // toolchain availability for every version × loader pair before editing.
@@ -38,7 +38,7 @@ window.__ModuleLoader__.load({
       'eyebrow': 'Minecraft Java Edition · Modding Agent',
       'trigger': 'MC 目标',
       'triggerAria': 'MC 目标：打开 Minecraft 版本与模组加载器多选器',
-      'title': 'Minecraft 模组制作',
+      'title': 'Minecraft Java 版模组制作',
       'subtitle': '选择要支持的游戏版本与模组加载器。两组都能多选，Agent 会按你选出的全部组合工作。',
       'close': '关闭选择器',
       'versions.title': '游戏版本',
@@ -75,7 +75,7 @@ window.__ModuleLoader__.load({
       'summary.equation': '{versions} 个版本 × {loaders} 个加载器 = {total} 个目标组合',
       'summary.selected': '版本：{versions}　·　加载器：{loaders}',
       'summary.note': '进入新会话后，Agent 会先核对每个组合的官方工具链，再规划共享核心与适配层。',
-      'footer.applyHint': '会进入「Minecraft 模组制作」会话，把目标矩阵写入输入框；你还可以补充模组想法再发送。',
+      'footer.applyHint': '会进入「Minecraft Java 版模组制作」会话，把目标矩阵写入输入框；你还可以补充模组想法再发送。',
       'footer.close': '关闭',
       'footer.apply': '填入新会话',
     }
@@ -84,7 +84,7 @@ window.__ModuleLoader__.load({
       'eyebrow': 'Minecraft Java Edition · Modding Agent',
       'trigger': 'MC targets',
       'triggerAria': 'MC targets: open the Minecraft version and mod loader multi-select',
-      'title': 'Minecraft modding',
+      'title': 'Minecraft Java modding',
       'subtitle': 'Choose the game versions and mod loaders to support. Both groups allow multiple choices; the Agent works from every combination you select.',
       'close': 'Close picker',
       'versions.title': 'Game versions',
@@ -121,7 +121,7 @@ window.__ModuleLoader__.load({
       'summary.equation': '{versions} version(s) × {loaders} loader(s) = {total} target combination(s)',
       'summary.selected': 'Versions: {versions} · Loaders: {loaders}',
       'summary.note': 'In the new session, the Agent verifies each combination’s official toolchain before planning the shared core and adapter layers.',
-      'footer.applyHint': 'Opens a Minecraft modding session and puts the target matrix in the composer. You can add your mod idea before sending.',
+      'footer.applyHint': 'Opens a Minecraft Java modding session and puts the target matrix in the composer. You can add your mod idea before sending.',
       'footer.close': 'Close',
       'footer.apply': 'Fill new session',
     }
@@ -210,7 +210,7 @@ window.__ModuleLoader__.load({
         '- Minecraft Java 版版本（多选）：' + versions,
         '- 模组加载器（多选）：' + loaders,
         '- 需要覆盖的目标组合（笛卡尔积）：' + combinations.join('；'),
-        '- 来源：DSH「Minecraft 模组制作」选择器。',
+        '- 来源：DSH「Minecraft Java 版模组制作」选择器。',
         '',
         '请把以上全部组合作为本次任务的硬约束，不要擅自缩减版本或加载器。先核对每个组合的官方工具链与依赖，再制定共享核心、版本适配与加载器适配方案。若我还没有给出具体模组想法，请先向我确认要做什么、客户端/服务端范围与验收标准。',
         TARGET_END,

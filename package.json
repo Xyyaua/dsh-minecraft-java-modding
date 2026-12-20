@@ -1,8 +1,8 @@
 {
-  "name": "@local/dsh-minecraft-modding",
+  "name": "@local/dsh-minecraft-java-modding",
   "version": "1.0.0",
   "private": true,
-  "description": "Minecraft Java Edition modding Agent preset with multi-select versions and mod loaders.",
+  "description": "Minecraft Java 版模组制作: a Minecraft Java Edition modding Agent preset with multi-select versions and mod loaders.",
   "type": "module",
   "exports": {
     ".": "./index.js",
